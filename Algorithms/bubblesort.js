@@ -1,0 +1,14 @@
+const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+export async function bubbleSort(array, setArray, speed) {
+  let arr = [...array];
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = 0; j < arr.length - i - 1; j++) {
+      if (arr[j] > arr[j + 1]) {
+        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+        setArray([...arr]);
+        await sleep(speed);
+      }
+    }
+  }
+}
